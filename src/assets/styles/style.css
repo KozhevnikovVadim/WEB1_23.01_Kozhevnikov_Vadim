@@ -2,10 +2,112 @@
 @import "./fonts.css";
 @import "./utils.css";
 
-.test {
-    color: yellow !important;
+.text {
+    font-size: 16px;
+    line-height: 26px;
+    color: #1F3F68;
 }
 
-.test {
-    color: red !important;
+.main-title {
+    font-size: 64px;
+    color: #1F3F68;
+}
+
+.contact-title {
+    font-weight: 500;
+    font-size: 44px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 36px;
+    text-align: center;
+}
+
+.sub-title {
+    font-size: 20px;
+    line-height: 30px;
+    color: #1F3F68;
+}
+
+.input-field {
+    border: 1px solid #356EAD;
+    box-sizing: border-box;
+    border-radius: 10px;
+    opacity: 0.4;
+}
+
+.submit-btn {
+    background: #5A98D0;
+    box-shadow: 5px 20px 50px rgba(16, 112, 177, 0.2);
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 26px;
+    text-align: center;
+    color: #FFFFFF;
+    text-transform: uppercase;
+}
+
+.contact-form {
+    background-image: url("../img/shape-color-backgrounds-abstraction-download-3840x2400-shape-wallpaper-preview.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.breadcrumbs {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.breadcrumbs a {
+    color: #5A98D0;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumbs span {
+    color: #1F3F68;
+}
+
+.submit-btn {
+    background: linear-gradient(to right, #5A98D0, #F0A0B0);
+    box-shadow: 5px 20px 50px rgba(16, 112, 177, 0.2);
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 26px;
+    text-align: center;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    border: none;
+    padding: 12px 40px;
+    cursor: pointer;
+}
+
+.breadcrumbs {
+    margin-top: 10px;
+}
+
+.breadcrumbs_grey {
+    color: #000000 !important;
+    text-decoration: none !important;
+    display: inline-block;
+    background: linear-gradient(to bottom, #FFFFFF, #447293);
+    padding: 6px 20px 6px 24px;
+    border-radius: 0 20px 20px 0;
+    font-size: 14px;
+    margin-left: -14px;
+}
+
+.breadcrumbs_grey:first-child {
+    margin-left: 0;
+    padding-left: 16px;
+}
+
+.breadcrumbs_grey_active {
+    background: linear-gradient(to bottom, #FFFFFF, #5e849f);
 }
