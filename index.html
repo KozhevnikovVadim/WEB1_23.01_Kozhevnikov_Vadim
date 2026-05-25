@@ -1,1 +1,225 @@
-hello world from Вадим
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Конструктор пиццы</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        select {
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Конструктор пиццы</h1>
+
+        <h3>Выберите пиццу:</h3>
+        <select id="pizzaSelect">
+            <option value="margherita">Маргарита (500 руб, 300 Ккал)</option>
+            <option value="pepperoni">Пепперони (800 руб, 400 Ккал)</option>
+            <option value="bavarian">Баварская (700 руб, 450 Ккал)</option>
+        </select>
+
+        <h3>Выберите размер:</h3>
+        <select id="sizeSelect">
+            <option value="small">Маленькая (+100 руб, +100 Ккал)</option>
+            <option value="large">Большая (+200 руб, +200 Ккал)</option>
+        </select>
+
+        <h3>Выберите добавки:</h3>
+        <div class="topping-item">
+            <input type="checkbox" id="topping1" value="mozzarella">
+            <label for="topping1">Сливочная моцарелла (+50 руб)</label>
+        </div>
+        <div class="topping-item">
+            <input type="checkbox" id="topping2" value="cheeseBoard">
+            <label for="topping2">Сырный борт (+150/300 руб, +50 Ккал)</label>
+        </div>
+        <div class="topping-item">
+            <input type="checkbox" id="topping3" value="cheddarParmesan">
+            <label for="topping3">Чедер и пармезан (+150/300 руб, +50 Ккал)</label>
+        </div>
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        class Pizza {
+            constructor(name, basePrice, baseCalories) {
+                this.name = name;
+                this.basePrice = basePrice;
+                this.baseCalories = baseCalories;
+                this.size = null;
+                this.toppings = [];
+            }
+
+            addTopping(topping) {
+                if (!this.toppings.includes(topping)) {
+                    this.toppings.push(topping);
+                }
+            }
+
+            removeTopping(topping) {
+                const index = this.toppings.indexOf(topping);
+                if (index !== -1) {
+                    this.toppings.splice(index, 1);
+                }
+            }
+
+            getToppings() {
+                return this.toppings;
+            }
+
+            getSize() {
+                return this.size;
+            }
+
+            calculatePrice() {
+                let price = this.basePrice;
+
+                if (this.size === 'large') {
+                    price += 200;
+                } else if (this.size === 'small') {
+                    price += 100;
+                }
+
+                for (let topping of this.toppings) {
+                    if (topping === 'mozzarella') {
+                        price += 50;
+                    } else if (topping === 'cheeseBoard') {
+                        if (this.size === 'small') {
+                            price += 150;
+                        } else if (this.size === 'large') {
+                            price += 300;
+                        }
+                    } else if (topping === 'cheddarParmesan') {
+                        if (this.size === 'small') {
+                            price += 150;
+                        } else if (this.size === 'large') {
+                            price += 300;
+                        }
+                    }
+                }
+
+                return price;
+            }
+
+            calculateCalories() {
+                let calories = this.baseCalories;
+
+                if (this.size === 'large') {
+                    calories += 200;
+                } else if (this.size === 'small') {
+                    calories += 100;
+                }
+
+                for (let topping of this.toppings) {
+                    if (topping === 'cheeseBoard') {
+                        calories += 50;
+                    } else if (topping === 'cheddarParmesan') {
+                        calories += 50;
+                    }
+                }
+
+                return calories;
+            }
+        }
+
+        class Margherita extends Pizza {
+            constructor() {
+                super('Маргарита', 500, 300);
+            }
+        }
+
+        class Pepperoni extends Pizza {
+            constructor() {
+                super('Пепперони', 800, 400);
+            }
+        }
+
+        class Bavarian extends Pizza {
+            constructor() {
+                super('Баварская', 700, 450);
+            }
+        }
+
+        function createPizza(type) {
+            if (type === 'margherita') {
+                return new Margherita();
+            } else if (type === 'pepperoni') {
+                return new Pepperoni();
+            } else if (type === 'bavarian') {
+                return new Bavarian();
+            }
+        }
+
+        function calculateOrder() {
+            const pizzaType = document.getElementById('pizzaSelect').value;
+            const pizza = createPizza(pizzaType);
+            const size = document.getElementById('sizeSelect').value;
+            pizza.size = size;
+            const mozzarellaCheckbox = document.getElementById('topping1');
+            const cheeseBoardCheckbox = document.getElementById('topping2');
+            const cheddarParmesanCheckbox = document.getElementById('topping3');
+
+            pizza.toppings = [];
+
+            if (mozzarellaCheckbox.checked) {
+                pizza.addTopping('mozzarella');
+            }
+            if (cheeseBoardCheckbox.checked) {
+                pizza.addTopping('cheeseBoard');
+            }
+            if (cheddarParmesanCheckbox.checked) {
+                pizza.addTopping('cheddarParmesan');
+            }
+
+            let sizeName = pizza.getSize() === 'large' ? 'Большая' : 'Маленькая';
+
+            const toppingsList = pizza.getToppings();
+            let toppingsText = '';
+            for (let i = 0; i < toppingsList.length; i++) {
+                if (toppingsList[i] === 'mozzarella') {
+                    toppingsText += 'Сливочная моцарелла';
+                } else if (toppingsList[i] === 'cheeseBoard') {
+                    toppingsText += 'Сырный борт';
+                } else if (toppingsList[i] === 'cheddarParmesan') {
+                    toppingsText += 'Чедер и пармезан';
+                }
+
+                if (i < toppingsList.length - 1) {
+                    toppingsText += ', ';
+                }
+            }
+
+            if (toppingsText === '') {
+                toppingsText = 'Без добавок';
+            }
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <h3>Ваша пицца:</h3>
+                <p><strong>Пицца:</strong> ${pizza.name}</p>
+                <p><strong>Размер:</strong> ${sizeName}</p>
+                <p><strong>Добавки:</strong> ${toppingsText}</p>
+                <p><strong>Итоговая цена:</strong> ${pizza.calculatePrice()} рублей</p>
+                <p><strong>Калорийность:</strong> ${pizza.calculateCalories()} Ккал</p>
+            `;
+        }
+
+        document.getElementById('pizzaSelect').addEventListener('change', calculateOrder);
+        document.getElementById('sizeSelect').addEventListener('change', calculateOrder);
+        document.getElementById('topping1').addEventListener('change', calculateOrder);
+        document.getElementById('topping2').addEventListener('change', calculateOrder);
+        document.getElementById('topping3').addEventListener('change', calculateOrder);
+
+        calculateOrder();
+    </script>
+</body>
+
+</html>
