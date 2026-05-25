@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Конструктор пиццы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffb53e;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .constructor {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+        }
+
+        .cart {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        h1 {
+            text-align: center;
+            color: #000000;
+            margin-bottom: 30px;
+            border-bottom: 5px solid #ff8800;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff8800;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            margin: 15px 0 10px 0;
+        }
+
+        select,
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            border: 1px solid #ff8800;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .topping-item {
+            margin: 10px 0;
+            padding: 8px;
+            background-color: #ffda46;
+            border-radius: 8px;
+        }
+
+        .topping-item label {
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .price-calories {
+            background-color: #ffdc7a;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .price-calories p {
+            font-size: 18px;
+            margin: 8px 0;
+        }
+
+        .price-calories .price {
+            color: #42d637;
+            font-weight: bold;
+        }
+
+        .price-calories .calories {
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        #addToCartBtn {
+            background-color: #ff8800;
+            color: white;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        #addToCartBtn:hover {
+            background-color: #ffe055;
+        }
+
+        .cart-item {
+            background-color: #ffefef;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #ff8800;
+        }
+
+        .cart-item h4 {
+            margin-bottom: 8px;
+        }
+
+        .cart-item p {
+            font-size: 14px;
+            margin: 4px 0;
+        }
+
+        .cart-item .remove-btn {
+            background-color: #ff8800;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 8px;
+            width: auto;
+        }
+
+        .cart-item .remove-btn:hover {
+            background-color: #ffe055;
+        }
+
+        .cart-total p {
+            font-size: 18px;
+            margin: 8px 0;
+        }
+
+        .total-price {
+            color: #42d637;
+        }
+
+        .empty-cart {
+            color: #000000;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Конструктор пиццы</h1>
+
+    <div class="main-container">
+        <div class="constructor">
+            <h2>Ваша пицца</h2>
+
+            <h3>Выберите пиццу:</h3>
+            <select id="pizzaSelect">
+                <option value="margherita">Маргарита (500 руб, 300 Ккал)</option>
+                <option value="pepperoni">Пепперони (800 руб, 400 Ккал)</option>
+                <option value="bavarian">Баварская (700 руб, 450 Ккал)</option>
+            </select>
+
+            <h3>Выберите размер:</h3>
+            <select id="sizeSelect">
+                <option value="small">Маленькая (+100 руб, +100 Ккал)</option>
+                <option value="large">Большая (+200 руб, +200 Ккал)</option>
+            </select>
+
+            <h3>Выберите добавки:</h3>
+            <div class="topping-item">
+                <input type="checkbox" id="topping1" value="mozzarella">
+                <label for="topping1">Сливочная моцарелла (+50 руб)</label>
+            </div>
+            <div class="topping-item">
+                <input type="checkbox" id="topping2" value="cheeseBoard">
+                <label for="topping2">Сырный борт (+150/300 руб, +50 Ккал)</label>
+            </div>
+            <div class="topping-item">
+                <input type="checkbox" id="topping3" value="cheddarParmesan">
+                <label for="topping3">Чедер и пармезан (+150/300 руб, +50 Ккал)</label>
+            </div>
+
+            <div class="price-calories">
+                <p><strong>Текущая цена:</strong> <span class="price" id="currentPrice">0</span> рублей</p>
+                <p><strong>Калорийность:</strong> <span class="calories" id="currentCalories">0</span> Ккал</p>
+            </div>
+
+            <button id="addToCartBtn">Добавить в корзину (0 руб, 0 Ккал)</button>
+        </div>
+
+        <div class="cart">
+            <h2>Корзина</h2>
+            <div id="cartItems">
+                <div class="empty-cart">Корзина пока что пустая</div>
+            </div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                <p><strong>Итого:</strong></p>
+                <p><span class="total-price" id="totalPrice">0</span> рублей</p>
+                <p><span id="totalCalories">0</span> Ккал</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class Pizza {
+            constructor(name, basePrice, baseCalories) {
+                this.name = name;
+                this.basePrice = basePrice;
+                this.baseCalories = baseCalories;
+                this.size = null;
+                this.toppings = [];
+            }
+
+            addTopping(topping) {
+                if (!this.toppings.includes(topping)) {
+                    this.toppings.push(topping);
+                }
+            }
+
+            removeTopping(topping) {
+                const index = this.toppings.indexOf(topping);
+                if (index !== -1) {
+                    this.toppings.splice(index, 1);
+                }
+            }
+
+            getToppings() {
+                return this.toppings;
+            }
+
+            getSize() {
+                return this.size;
+            }
+
+            calculatePrice() {
+                let price = this.basePrice;
+
+                if (this.size === 'large') {
+                    price += 200;
+                } else if (this.size === 'small') {
+                    price += 100;
+                }
+
+                for (let topping of this.toppings) {
+                    if (topping === 'mozzarella') {
+                        price += 50;
+                    } else if (topping === 'cheeseBoard') {
+                        if (this.size === 'small') {
+                            price += 150;
+                        } else if (this.size === 'large') {
+                            price += 300;
+                        }
+                    } else if (topping === 'cheddarParmesan') {
+                        if (this.size === 'small') {
+                            price += 150;
+                        } else if (this.size === 'large') {
+                            price += 300;
+                        }
+                    }
+                }
+
+                return price;
+            }
+
+            calculateCalories() {
+                let calories = this.baseCalories;
+
+                if (this.size === 'large') {
+                    calories += 200;
+                } else if (this.size === 'small') {
+                    calories += 100;
+                }
+
+                for (let topping of this.toppings) {
+                    if (topping === 'cheeseBoard') {
+                        calories += 50;
+                    } else if (topping === 'cheddarParmesan') {
+                        calories += 50;
+                    }
+                }
+
+                return calories;
+            }
+
+            getDescription() {
+                let sizeName = this.size === 'large' ? 'Большая' : 'Маленькая';
+                const toppingsList = this.getToppings();
+                let toppingsText = '';
+
+                for (let i = 0; i < toppingsList.length; i++) {
+                    if (toppingsList[i] === 'mozzarella') {
+                        toppingsText += 'Моцарелла';
+                    } else if (toppingsList[i] === 'cheeseBoard') {
+                        toppingsText += 'Сырный борт';
+                    } else if (toppingsList[i] === 'cheddarParmesan') {
+                        toppingsText += 'Чедер и пармезан';
+                    }
+                    if (i < toppingsList.length - 1) {
+                        toppingsText += ', ';
+                    }
+                }
+
+                if (toppingsText === '') {
+                    toppingsText = 'Без добавок';
+                }
+
+                return `${this.name}, ${sizeName}, ${toppingsText}`;
+            }
+        }
+
+        class Margherita extends Pizza {
+            constructor() {
+                super('Маргарита', 500, 300);
+            }
+        }
+
+        class Pepperoni extends Pizza {
+            constructor() {
+                super('Пепперони', 800, 400);
+            }
+        }
+
+        class Bavarian extends Pizza {
+            constructor() {
+                super('Баварская', 700, 450);
+            }
+        }
+
+        function createPizza(type) {
+            if (type === 'margherita') {
+                return new Margherita();
+            } else if (type === 'pepperoni') {
+                return new Pepperoni();
+            } else if (type === 'bavarian') {
+                return new Bavarian();
+            }
+        }
+
+        let currentPizza = null;
+        let cart = [];
+
+        function updateCurrentPizza() {
+            const pizzaType = document.getElementById('pizzaSelect').value;
+            const size = document.getElementById('sizeSelect').value;
+            currentPizza = createPizza(pizzaType);
+            currentPizza.size = size;
+            currentPizza.toppings = [];
+            const mozzarellaCheckbox = document.getElementById('topping1');
+            const cheeseBoardCheckbox = document.getElementById('topping2');
+            const cheddarParmesanCheckbox = document.getElementById('topping3');
+
+            if (mozzarellaCheckbox.checked) {
+                currentPizza.addTopping('mozzarella');
+            }
+            if (cheeseBoardCheckbox.checked) {
+                currentPizza.addTopping('cheeseBoard');
+            }
+            if (cheddarParmesanCheckbox.checked) {
+                currentPizza.addTopping('cheddarParmesan');
+            }
+
+            const currentPrice = currentPizza.calculatePrice();
+            const currentCalories = currentPizza.calculateCalories();
+            document.getElementById('currentPrice').textContent = currentPrice;
+            document.getElementById('currentCalories').textContent = currentCalories;
+            const addToCartBtn = document.getElementById('addToCartBtn');
+            addToCartBtn.innerHTML = `Добавить в корзину (${currentPrice} руб, ${currentCalories} Ккал)`;
+        }
+
+        function addToCart() {
+            if (currentPizza) {
+                const pizzaCopy = createPizza(document.getElementById('pizzaSelect').value);
+                pizzaCopy.size = currentPizza.size;
+                pizzaCopy.toppings = [...currentPizza.toppings];
+
+                cart.push(pizzaCopy);
+                updateCartDisplay();
+                const btn = document.getElementById('addToCartBtn');
+                btn.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    btn.style.transform = 'scale(1)';
+                }, 100);
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartTotalDiv = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="empty-cart">Корзина пока что пустая</div>';
+                cartTotalDiv.style.display = 'none';
+            } else {
+                let itemsHtml = '';
+                let totalPrice = 0;
+                let totalCalories = 0;
+
+                for (let i = 0; i < cart.length; i++) {
+                    const pizza = cart[i];
+                    const price = pizza.calculatePrice();
+                    const calories = pizza.calculateCalories();
+
+                    totalPrice += price;
+                    totalCalories += calories;
+
+                    itemsHtml += `
+                        <div class="cart-item">
+                            <h4>${pizza.name}</h4>
+                            <p>${pizza.size === 'large' ? 'Большая' : 'Маленькая'}</p>
+                            <p>Добавки: ${getToppingsText(pizza)}</p>
+                            <p>${price} руб | ${calories} Ккал</p>
+                            <button class="remove-btn" onclick="removeFromCart(${i})">Удалить</button>
+                        </div>
+                    `;
+                }
+
+                cartItemsDiv.innerHTML = itemsHtml;
+                cartTotalDiv.style.display = 'block';
+                document.getElementById('totalPrice').textContent = totalPrice;
+                document.getElementById('totalCalories').textContent = totalCalories;
+            }
+        }
+
+        function getToppingsText(pizza) {
+            const toppings = pizza.getToppings();
+            if (toppings.length === 0) return 'Без добавок';
+
+            const toppingNames = {
+                'mozzarella': 'Моцарелла',
+                'cheeseBoard': 'Сырный борт',
+                'cheddarParmesan': 'Чедер и пармезан'
+            };
+
+            return toppings.map(t => toppingNames[t]).join(', ');
+        }
+
+        document.getElementById('pizzaSelect').addEventListener('change', updateCurrentPizza);
+        document.getElementById('sizeSelect').addEventListener('change', updateCurrentPizza);
+        document.getElementById('topping1').addEventListener('change', updateCurrentPizza);
+        document.getElementById('topping2').addEventListener('change', updateCurrentPizza);
+        document.getElementById('topping3').addEventListener('change', updateCurrentPizza);
+        document.getElementById('addToCartBtn').addEventListener('click', addToCart);
+
+        updateCurrentPizza();
+    </script>
+</body>
+
+</html>
