@@ -2,26 +2,40 @@ import { Catalog } from "./src/components/catalog.js"
 
 const renderPostItem = item => `
     <a  
-        href="posts/${item.id}"
+        href="post.html?id=${item.id}"
         class="post-item"
     >
         <span class="post-item__title">
-            ${item.title}
+            ${escapeHtml(item.title)}
         </span>
-
         <span class="post-item__body">
-            ${item.body}
+            ${escapeHtml(item.body.substring(0, 100))}${item.body.length > 100 ? '...' : ''}
         </span>
     </a>
 `
 
-const getPostItems = ({ limit, page }) => {
-    return fetch(`https://jsonplaceholder.typicode.com/posts?_limit=${limit}&_page=${page}`)
-        .then(async res => {
-            const total = +res.headers.get('x-total-count')
-            const items = await res.json()
-            return { items, total }
-        })
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+const getPostItems = async ({ limit, page }) => {
+    try {
+        const response = await fetch(`https://jsonplaceholder.typicode.com/posts?_limit=${limit}&_page=${page}`);
+        
+        if (!response.ok) {
+            throw new Error(`Ошибка HTTP: ${response.status}`);
+        }
+        
+        const total = +response.headers.get('x-total-count');
+        const items = await response.json();
+        
+        return { items, total };
+    } catch (error) {
+        console.error('Ошибка загрузки', error);
+        throw error;
+    }
 }
 
 const renderPhotoItem = item => `
@@ -40,13 +54,22 @@ const renderPhotoItem = item => `
     </a>
 `
 
-const getPhotoItems = ({ limit, page }) => {
-    return fetch(`https://jsonplaceholder.typicode.com/photos?_limit=${limit}&_page=${page}`)
-        .then(async res => {
-            const total = +res.headers.get('x-total-count')
-            const items = await res.json()
-            return { items, total }
-        })
+const getPhotoItems = async ({ limit, page }) => {
+    try {
+        const response = await fetch(`https://jsonplaceholder.typicode.com/photos?_limit=${limit}&_page=${page}`);
+        
+        if (!response.ok) {
+            throw new Error(`Ошибка HTTP: ${response.status}`);
+        }
+        
+        const total = +response.headers.get('x-total-count');
+        const items = await response.json();
+        
+        return { items, total };
+    } catch (error) {
+        console.error('Ошибка загрузки:', error);
+        throw error;
+    }
 }
 
 const init = () => {

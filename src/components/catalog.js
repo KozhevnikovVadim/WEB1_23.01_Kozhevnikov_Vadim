@@ -71,18 +71,23 @@ export class Catalog {
         window.history.pushState({}, '', url)
     }
 
-    loadItems () {
-        try {
-            this.#getItems({ limit: this.limit, page: this.#page })
-                .then(({ items, total }) => {
-                    this.#total = total
-                    this.renderItems(items)
-                    this.renderPagination()
-        })
-        } catch (error) {
-            console.log(error);
+    async loadItems () {
+    try {
+        const { items, total } = await this.#getItems({ 
+            limit: this.limit, 
+            page: this.#page 
+        });
+        
+        this.#total = total;
+        this.renderItems(items);
+        this.renderPagination();
+    } catch (error) {
+        console.error('Ошибка загрузки', error);
+        if (this.#itemsEl) {
+            this.#itemsEl.innerHTML = '<div class="error">Ошибка загрузки</div>';
         }
     }
+}
 
     renderItems (items) {
         this.#itemsEl.innerHTML = items.map(this.#renderItem).join('')
