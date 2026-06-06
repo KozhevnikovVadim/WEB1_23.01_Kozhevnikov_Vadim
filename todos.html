@@ -5,28 +5,42 @@
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Todos</title>
     <link rel="stylesheet" href="./src/assets/styles/style.css">
 </head>
 <body>
 <header class="header">
     <nav class="nav">
-        <a href="/index.html">index</a>
         <a href="/user.html">user</a>
+        <a href="/todos.html">todos</a>
         <a href="/logout.html">logout</a>
     </nav>
 </header>
 
 <main class="main">
+    <div class="todos-container">
+        <h1>Задачи</h1>
+        
+        <form id="todo-form" class="todo-form">
+            <div class="todo-form__group">
+                <input 
+                    type="text" 
+                    id="todo-description" 
+                    class="todo-form__input"
+                    placeholder="Что надо сделать?"
+                    required
+                >
+                <button type="submit" class="button button--primary">Добавить</button>
+            </div>
+        </form>
 
+        <div id="todos-list" class="todos-list">
+        </div>
+    </div>
 </main>
 
 <div class="loader-wrapper" data-loading>
-    <img
-            src="./src/assets/icons/loader.svg"
-            alt=""
-            class="loader"
-    >
+    <img src="./src/assets/icons/loader.svg" alt="" class="loader">
 </div>
 
 <script src="src/pages/todos.js" type="module"></script>
